@@ -2,11 +2,18 @@
 
 General event persistence, query filters, and basic mutations are shared through
 [`sdk/history`](../../sdk/history/README.md). This module retains its existing
-Starlark API, activity names and payloads, script-facing record type, and metrics.
+Starlark API, activity names and payloads, and script-facing record type.
 Repair event definitions, episode association, closure, and ownership rules
 delegate to [the Break-Fix episode package](../breakfix/episode/README.md).
 Existing scripts need no changes, and the Break-Fix workflow module need not be
 enabled to use history.
+
+Presence aggregation and snapshot reconciliation delegate to `sdk/history`.
+Consumers use `sdk/history.NodePresence` directly. Loading this module registers
+the `history/record_seen` Temporal activity with its existing name and payloads.
+`RecordSeenNodesWF` is a Go helper that schedules that activity; node-presence
+operations have no Starlark binding. The SDK records the existing history-event
+counter automatically, including for consumers that do not load this module.
 
 ## Web UI
 
